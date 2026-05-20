@@ -1,0 +1,40 @@
+{
+    "routes": [
+        {
+            "route": "/.auth/*",
+            "allowedRoles": [
+                "anonymous"
+            ]
+        },
+        {
+            "route": "/*",
+            "allowedRoles": [
+                "authenticated"
+            ]
+        }
+    ],
+    "navigationFallback": {
+        "rewrite": "/index.html",
+        "exclude": [
+            "/.auth/*",
+            "/assets/*"
+        ]
+    },
+    "responseOverrides": {
+        "401": {
+            "redirect": "/.auth/login/aad?tenantId=959cba3b-c312-4736-827b-479ddcf853fc&post_login_redirect_uri=.referrer",
+            "statusCode": 302
+        }
+    },
+    "auth": {
+        "identityProviders": {
+            "azureActiveDirectory": {
+                "registration": {
+                    "openIdIssuer": "https://login.microsoftonline.com/959cba3b-c312-4736-827b-479ddcf853fc/v2.0",
+                    "clientIdSettingName": "AZURE_CLIENT_ID",
+                    "clientSecretSettingName": "AZURE_CLIENT_SECRET_APP_SETTING_NAME"
+                }
+            }
+        }
+    }
+}
